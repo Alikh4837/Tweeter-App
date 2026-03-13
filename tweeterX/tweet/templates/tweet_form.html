@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}Home - TweeterX{% endblock %}
+
+{% block content %}
+<h1 class="text-center mt-4">Welcome to TweeterX!</h1>
+<p class="text-center lead">Your microblogging platform for sharing thoughts and updates.</p>
+
+<h2>
+    {% if form.instance.pk %}
+    Edit Tweet
+    {% else %}
+    Create New Tweet
+    {% endif %}
+    <form method="POST" enctype="multipart/form-data" class = "form">
+        {{ form.as_p }}
+        <button class="btn btn warning" type="Submit">Submit</button>
+        {% csrf_token %}
+    </form>
+    <a href="{% url 'tweet_list' %}">Back to Tweet List</a>
+</h2>
+
+{% endblock %}
